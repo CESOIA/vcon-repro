@@ -1,0 +1,27 @@
+[project]
+name = "vcon"
+version = "1.0.0"
+description = "Vanishing Contributions (VCON): code and logs to reproduce the experiments of the paper"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# Versions used for every run of the paper (Python 3.14.6, CUDA 12.6, NVIDIA GH200). The compression framework is pinned to the
+# commit used by all runs; newer versions of the other packages are expected to work but are not guaranteed to be bit-identical.
+dependencies = [
+    "transformer-surgeon @ git+https://github.com/CESOIA/transformer-surgeon@c89cb14cf7f599e7df5e4879fe9939132cad853d",
+    "torch==2.10.0",
+    "transformers==5.22.0",
+    "torchao==0.18.0",
+    "datasets==5.1.0",
+    "huggingface_hub==2.3.0",
+    "tokenizers==0.23.3",
+    "numpy==2.5.4",
+    "pandas==3.1.0",
+    "pyyaml==6.0.3",
+    "pyarrow==26.0.0",
+    "pillow==13.0.0",
+    "matplotlib==3.11.2",
+]
+
+[tool.setuptools]
+packages = ["vcon"]

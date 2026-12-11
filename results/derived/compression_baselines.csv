@@ -1,0 +1,115 @@
+model,method,calibration,level,seed,test,metric,source_run,note
+vit_s16,dense,,,0,91.59,top1_acc_%,baseline_vit_s16_cifar100_s0_e10_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+vit_s16,dense,,,1,91.6,top1_acc_%,baseline_vit_s16_cifar100_s1_e10_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+vit_s16,dense,,,2,91.55,top1_acc_%,baseline_vit_s16_cifar100_s2_e10_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+bert_base,dense,,,0,91.41497345780706,acc_%,baseline_bert_base_qnli_s0_e3_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+bert_base,dense,,,1,91.12209408749771,acc_%,baseline_bert_base_qnli_s1_e3_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+bert_base,dense,,,2,91.54310818231741,acc_%,baseline_bert_base_qnli_s2_e3_h2000,"dense starting checkpoint (fine-tuned, current weights)"
+bert_base,FLAP,calibrated,0.90,0,50.53999633900787,acc_%,a36_bert_flap90p_std_s0,Table I level
+bert_base,FLAP,calibrated,0.90,1,49.46000366099213,acc_%,a36_bert_flap90p_std_s1,Table I level
+bert_base,FLAP,calibrated,0.90,2,50.53999633900787,acc_%,a36_bert_flap90p_std_s2,Table I level
+bert_base,GPTQ-w1,calibrated,1 bit,0,50.53999633900787,acc_%,a31_bert_gbin_std_s0,Table I level
+bert_base,GPTQ-w1,calibrated,1 bit,1,49.46000366099213,acc_%,a31_bert_gbin_std_s1,Table I level
+bert_base,GPTQ-w1,calibrated,1 bit,2,53.3040453963024,acc_%,a31_bert_gbin_std_s2,Table I level
+bert_base,LRD,uncalibrated,0.90,0,50.53999633900787,acc_%,a31_bert_lrd90_std_s0,Table I level
+bert_base,LRD,uncalibrated,0.90,1,49.46000366099213,acc_%,a31_bert_lrd90_std_s1,Table I level
+bert_base,LRD,uncalibrated,0.90,2,49.46000366099213,acc_%,a31_bert_lrd90_std_s2,Table I level
+bert_base,SVD-LLM v2,calibrated,0.90,0,49.46000366099213,acc_%,a23_bert_lrdp90_const_oneshot_s0,Table I level
+bert_base,SVD-LLM v2,calibrated,0.90,1,49.46000366099213,acc_%,a23_bert_lrdp90_const_oneshot_s1,Table I level
+bert_base,SVD-LLM v2,calibrated,0.90,2,49.53322350356947,acc_%,a23_bert_lrdp90_const_oneshot_s2,Table I level
+bert_base,Wanda,calibrated,0.90,0,50.53999633900787,acc_%,a23_bert_wanda90_const_oneshot_s0,Table I level
+bert_base,Wanda,calibrated,0.90,1,49.46000366099213,acc_%,a23_bert_wanda90_const_oneshot_s1,Table I level
+bert_base,Wanda,calibrated,0.90,2,49.46000366099213,acc_%,a23_bert_wanda90_const_oneshot_s2,Table I level
+bert_base,binary,uncalibrated,1 bit,0,50.53999633900787,acc_%,a31_bert_bin_std_s0,Table I level
+bert_base,binary,uncalibrated,1 bit,1,49.46000366099213,acc_%,a31_bert_bin_std_s1,Table I level
+bert_base,binary,uncalibrated,1 bit,2,49.46000366099213,acc_%,a31_bert_bin_std_s2,Table I level
+bert_base,structured (magnitude),uncalibrated,0.90,0,50.53999633900787,acc_%,a36_bert_smag90p_std_s0,Table I level
+bert_base,structured (magnitude),uncalibrated,0.90,1,49.46000366099213,acc_%,a36_bert_smag90p_std_s1,Table I level
+bert_base,structured (magnitude),uncalibrated,0.90,2,49.46000366099213,acc_%,a36_bert_smag90p_std_s2,Table I level
+bert_base,unstructured (magnitude),uncalibrated,0.90,0,53.87149917627677,acc_%,a31_bert_mag90_std_s0,Table I level
+bert_base,unstructured (magnitude),uncalibrated,0.90,1,45.41460735859418,acc_%,a31_bert_mag90_std_s1,Table I level
+bert_base,unstructured (magnitude),uncalibrated,0.90,2,48.30679114039905,acc_%,a31_bert_mag90_std_s2,Table I level
+qwen2.5-0.5b,FLAP,calibrated,0.70,0,587.897,wikitext2_ppl,v17_flap70_std_s0,Table I level
+qwen2.5-0.5b,FLAP,calibrated,0.70,1,587.897,wikitext2_ppl,v17_flap70_std_s1,Table I level
+qwen2.5-0.5b,FLAP,calibrated,0.70,2,587.897,wikitext2_ppl,v17_flap70_std_s2,Table I level
+qwen2.5-0.5b,GPTQ-w1,calibrated,1 bit,0,85531.879,wikitext2_ppl,v14_gbin_std_s0,Table I level
+qwen2.5-0.5b,GPTQ-w1,calibrated,1 bit,1,85531.879,wikitext2_ppl,v14_gbin_std_s1,Table I level
+qwen2.5-0.5b,GPTQ-w1,calibrated,1 bit,2,85531.879,wikitext2_ppl,v14_gbin_std_s2,Table I level
+qwen2.5-0.5b,LRD,uncalibrated,0.70,0,550530.174,wikitext2_ppl,v14_lrd70_std_s0,Table I level
+qwen2.5-0.5b,LRD,uncalibrated,0.70,1,550530.174,wikitext2_ppl,v14_lrd70_std_s1,Table I level
+qwen2.5-0.5b,LRD,uncalibrated,0.70,2,550530.174,wikitext2_ppl,v14_lrd70_std_s2,Table I level
+qwen2.5-0.5b,SVD-LLM v2,calibrated,0.70,0,3383.496,wikitext2_ppl,v8_lrd70_const_oneshot_s0,Table I level
+qwen2.5-0.5b,SVD-LLM v2,calibrated,0.70,1,3383.496,wikitext2_ppl,v8_lrd70_const_oneshot_s1,Table I level
+qwen2.5-0.5b,SVD-LLM v2,calibrated,0.70,2,3383.496,wikitext2_ppl,v8_lrd70_const_oneshot_s2,Table I level
+qwen2.5-0.5b,Wanda,calibrated,0.85,0,5864.6,wikitext2_ppl,v8_wanda85_const_oneshot_s0,Table I level
+qwen2.5-0.5b,Wanda,calibrated,0.85,1,5864.6,wikitext2_ppl,v8_wanda85_const_oneshot_s1,Table I level
+qwen2.5-0.5b,Wanda,calibrated,0.85,2,5864.6,wikitext2_ppl,v8_wanda85_const_oneshot_s2,Table I level
+qwen2.5-0.5b,binary,uncalibrated,1 bit,0,4356098.083,wikitext2_ppl,v14_bin_std_s0,Table I level
+qwen2.5-0.5b,binary,uncalibrated,1 bit,1,4356098.083,wikitext2_ppl,v14_bin_std_s1,Table I level
+qwen2.5-0.5b,binary,uncalibrated,1 bit,2,4356098.083,wikitext2_ppl,v14_bin_std_s2,Table I level
+qwen2.5-0.5b,structured (magnitude),uncalibrated,0.70,0,617349.51,wikitext2_ppl,v17_smag70_std_s0,Table I level
+qwen2.5-0.5b,structured (magnitude),uncalibrated,0.70,1,617349.51,wikitext2_ppl,v17_smag70_std_s1,Table I level
+qwen2.5-0.5b,structured (magnitude),uncalibrated,0.70,2,617349.51,wikitext2_ppl,v17_smag70_std_s2,Table I level
+qwen2.5-0.5b,unstructured (magnitude),uncalibrated,0.85,0,3475026.378,wikitext2_ppl,v14_mag85_std_s0,Table I level
+qwen2.5-0.5b,unstructured (magnitude),uncalibrated,0.85,1,3475026.378,wikitext2_ppl,v14_mag85_std_s1,Table I level
+qwen2.5-0.5b,unstructured (magnitude),uncalibrated,0.85,2,3475026.378,wikitext2_ppl,v14_mag85_std_s2,Table I level
+vit_s16,FLAP,calibrated,0.80,0,1.31,top1_acc_%,a32_vit_flap80p_std_s0,Table I level
+vit_s16,FLAP,calibrated,0.80,1,1.12,top1_acc_%,a32_vit_flap80p_std_s1,Table I level
+vit_s16,FLAP,calibrated,0.80,2,1.27,top1_acc_%,a32_vit_flap80p_std_s2,Table I level
+vit_s16,GPTQ-w1,calibrated,1 bit,0,1.63,top1_acc_%,a31_vit_gbin_std_s0,Table I level
+vit_s16,GPTQ-w1,calibrated,1 bit,1,0.97,top1_acc_%,a31_vit_gbin_std_s1,Table I level
+vit_s16,GPTQ-w1,calibrated,1 bit,2,1.93,top1_acc_%,a31_vit_gbin_std_s2,Table I level
+vit_s16,LRD,uncalibrated,0.85,0,1.03,top1_acc_%,a31_vit_lrd85_std_s0,Table I level
+vit_s16,LRD,uncalibrated,0.85,1,0.94,top1_acc_%,a31_vit_lrd85_std_s1,Table I level
+vit_s16,LRD,uncalibrated,0.85,2,0.83,top1_acc_%,a31_vit_lrd85_std_s2,Table I level
+vit_s16,SVD-LLM v2,calibrated,0.85,0,3.81,top1_acc_%,a23_vit_lrdp85_const_oneshot_s0,Table I level
+vit_s16,SVD-LLM v2,calibrated,0.85,1,4.13,top1_acc_%,a23_vit_lrdp85_const_oneshot_s1,Table I level
+vit_s16,SVD-LLM v2,calibrated,0.85,2,5.04,top1_acc_%,a23_vit_lrdp85_const_oneshot_s2,Table I level
+vit_s16,Wanda,calibrated,0.85,0,1.0,top1_acc_%,a23_vit_wanda85_const_oneshot_s0,Table I level
+vit_s16,Wanda,calibrated,0.85,1,1.62,top1_acc_%,a23_vit_wanda85_const_oneshot_s1,Table I level
+vit_s16,Wanda,calibrated,0.85,2,1.06,top1_acc_%,a23_vit_wanda85_const_oneshot_s2,Table I level
+vit_s16,binary,uncalibrated,1 bit,0,0.82,top1_acc_%,a31_vit_bin_std_s0,Table I level
+vit_s16,binary,uncalibrated,1 bit,1,0.85,top1_acc_%,a31_vit_bin_std_s1,Table I level
+vit_s16,binary,uncalibrated,1 bit,2,1.02,top1_acc_%,a31_vit_bin_std_s2,Table I level
+vit_s16,structured (magnitude),uncalibrated,0.80,0,1.41,top1_acc_%,a32_vit_smag80p_std_s0,Table I level
+vit_s16,structured (magnitude),uncalibrated,0.80,1,1.23,top1_acc_%,a32_vit_smag80p_std_s1,Table I level
+vit_s16,structured (magnitude),uncalibrated,0.80,2,1.0,top1_acc_%,a32_vit_smag80p_std_s2,Table I level
+vit_s16,unstructured (magnitude),uncalibrated,0.85,0,1.02,top1_acc_%,a31_vit_mag85_std_s0,Table I level
+vit_s16,unstructured (magnitude),uncalibrated,0.85,1,1.67,top1_acc_%,a31_vit_mag85_std_s1,Table I level
+vit_s16,unstructured (magnitude),uncalibrated,0.85,2,1.54,top1_acc_%,a31_vit_mag85_std_s2,Table I level
+bert_base,Wanda,calibrated,0.70,0,54.21929342851913,acc_%,a41_bert_wanda70_std_s0,ablation 3 level
+bert_base,Wanda,calibrated,0.70,1,49.46000366099213,acc_%,a41_bert_wanda70_std_s1,ablation 3 level
+bert_base,Wanda,calibrated,0.70,2,52.09591799377631,acc_%,a41_bert_wanda70_std_s2,ablation 3 level
+bert_base,Wanda,calibrated,0.80,0,55.99487461101959,acc_%,a41_bert_wanda80_std_s0,ablation 3 level
+bert_base,Wanda,calibrated,0.80,1,49.46000366099213,acc_%,a41_bert_wanda80_std_s1,ablation 3 level
+bert_base,Wanda,calibrated,0.80,2,49.46000366099213,acc_%,a41_bert_wanda80_std_s2,ablation 3 level
+bert_base,Wanda,calibrated,0.85,0,50.53999633900787,acc_%,a41_bert_wanda85_std_s0,ablation 3 level
+bert_base,Wanda,calibrated,0.85,1,49.46000366099213,acc_%,a41_bert_wanda85_std_s1,ablation 3 level
+bert_base,Wanda,calibrated,0.85,2,49.42339373970346,acc_%,a41_bert_wanda85_std_s2,ablation 3 level
+bert_base,Wanda,calibrated,0.95,0,51.382024528647264,acc_%,a41_bert_wanda95_std_s0,ablation 3 level
+bert_base,Wanda,calibrated,0.95,1,49.46000366099213,acc_%,a41_bert_wanda95_std_s1,ablation 3 level
+bert_base,Wanda,calibrated,0.95,2,49.46000366099213,acc_%,a41_bert_wanda95_std_s2,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.70,0,503.199,wikitext2_ppl,v22_qwen_wanda70_std_s0,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.70,1,503.199,wikitext2_ppl,v22_qwen_wanda70_std_s1,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.70,2,503.199,wikitext2_ppl,v22_qwen_wanda70_std_s2,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.80,0,3975.444,wikitext2_ppl,v22_qwen_wanda80_std_s0,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.80,1,3975.444,wikitext2_ppl,v22_qwen_wanda80_std_s1,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.80,2,3975.444,wikitext2_ppl,v22_qwen_wanda80_std_s2,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.90,0,97551.139,wikitext2_ppl,v22_qwen_wanda90_std_s0,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.90,1,97551.139,wikitext2_ppl,v22_qwen_wanda90_std_s1,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.90,2,97551.139,wikitext2_ppl,v22_qwen_wanda90_std_s2,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.95,0,377904.543,wikitext2_ppl,v22_qwen_wanda95_std_s0,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.95,1,377904.543,wikitext2_ppl,v22_qwen_wanda95_std_s1,ablation 3 level
+qwen2.5-0.5b,Wanda,calibrated,0.95,2,377904.543,wikitext2_ppl,v22_qwen_wanda95_std_s2,ablation 3 level
+vit_s16,Wanda,calibrated,0.70,0,16.44,top1_acc_%,a41_vit_wanda70_std_s0,ablation 3 level
+vit_s16,Wanda,calibrated,0.70,1,14.19,top1_acc_%,a41_vit_wanda70_std_s1,ablation 3 level
+vit_s16,Wanda,calibrated,0.70,2,16.47,top1_acc_%,a41_vit_wanda70_std_s2,ablation 3 level
+vit_s16,Wanda,calibrated,0.80,0,2.11,top1_acc_%,a41_vit_wanda80_std_s0,ablation 3 level
+vit_s16,Wanda,calibrated,0.80,1,1.08,top1_acc_%,a41_vit_wanda80_std_s1,ablation 3 level
+vit_s16,Wanda,calibrated,0.80,2,2.14,top1_acc_%,a41_vit_wanda80_std_s2,ablation 3 level
+vit_s16,Wanda,calibrated,0.90,0,0.98,top1_acc_%,a41_vit_wanda90_std_s0,ablation 3 level
+vit_s16,Wanda,calibrated,0.90,1,1.24,top1_acc_%,a41_vit_wanda90_std_s1,ablation 3 level
+vit_s16,Wanda,calibrated,0.90,2,0.81,top1_acc_%,a41_vit_wanda90_std_s2,ablation 3 level
+vit_s16,Wanda,calibrated,0.95,0,1.07,top1_acc_%,a41_vit_wanda95_std_s0,ablation 3 level
+vit_s16,Wanda,calibrated,0.95,1,1.46,top1_acc_%,a41_vit_wanda95_std_s1,ablation 3 level
+vit_s16,Wanda,calibrated,0.95,2,0.98,top1_acc_%,a41_vit_wanda95_std_s2,ablation 3 level

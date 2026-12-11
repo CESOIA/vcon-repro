@@ -1,0 +1,27 @@
+atom: V23
+id: v23_qwen_lr05x_kdh_s0
+method: oneshot
+technique: flap
+ratio: 0.7
+seed: 0
+qt: 0.2
+steps: 400
+seq_len: 2048
+micro_bs: 4
+accum: 2
+lr: 2.5e-05
+warmup: 0.05
+wd: 0.0
+theta_frozen: true
+train_data: wiki
+results: runs_v2.csv
+zeroshot: false
+sched: constant
+ema: 0.97
+eval_every: 50
+warmup_ref: 300
+kd:
+  alpha: 1.0
+  tau: 1.0
+  hidden: 1.0
+abl: lr0.5x

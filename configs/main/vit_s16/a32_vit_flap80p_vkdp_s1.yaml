@@ -1,0 +1,29 @@
+atom: A35
+id: a32_vit_flap80p_vkdp_s1
+model: vit_s16
+dataset: cifar100
+technique: flap
+ratio: 0.8
+method: vcon
+seed: 1
+base_epochs: 10
+base_lr: 0.0001
+epochs: 60
+batch_size: 128
+lr: 0.0001
+lr_warmup_start: 1.0e-06
+warmup_epochs: 1
+wd: 0.05
+mixup: 0.2
+log_theory: false
+sched: constant
+val_holdout: 2000
+ema: 0.9975
+eval_steps: 200
+q_epochs: 12
+qt: 0.2
+theta_frozen: true
+flap_pools: true
+kd:
+  alpha: 1.0
+  tau: 1.0

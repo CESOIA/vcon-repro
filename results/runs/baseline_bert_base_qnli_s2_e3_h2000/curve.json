@@ -1,0 +1,86 @@
+{
+ "cfg": {
+  "atom": "P0.1-baseline",
+  "id": "baseline_bert_base_qnli_s2_e3_h2000",
+  "method": "dense",
+  "seed": 2,
+  "model": "bert_base",
+  "dataset": "qnli",
+  "technique": "flap",
+  "ratio": 0.95,
+  "base_epochs": 3,
+  "base_lr": 2e-05,
+  "epochs": 3,
+  "batch_size": 32,
+  "lr": 2e-05,
+  "lr_warmup_start": 1e-06,
+  "warmup_epochs": 0.3,
+  "wd": 0.01,
+  "mixup": 0.0,
+  "log_theory": false,
+  "sched": null,
+  "val_holdout": 2000,
+  "ema": null,
+  "eval_steps": null,
+  "q_epochs": null,
+  "eval_raw": false
+ },
+ "acc_after_compression": 45.50613216181585,
+ "curve": [
+  [
+   1,
+   3210,
+   NaN,
+   0.350949227809906
+  ],
+  [
+   2,
+   6420,
+   NaN,
+   0.11388415843248367
+  ],
+  [
+   3,
+   9630,
+   NaN,
+   0.1405124068260193
+  ]
+ ],
+ "final": 91.54310818231741,
+ "test_raw": 91.54310818231741,
+ "cost": {
+  "train_time_s": 405.44404911994934,
+  "peak_mem_gb": 3.769242763519287,
+  "train_flops": 2.066068066369536e+16,
+  "steps": 9630,
+  "val_curve": [
+   [
+    1,
+    3210,
+    6886893554565120.0,
+    135.5143437385559,
+    null,
+    90.0,
+    null
+   ],
+   [
+    2,
+    6420,
+    1.377378710913024e+16,
+    270.81727480888367,
+    null,
+    90.55,
+    null
+   ],
+   [
+    3,
+    9630,
+    2.066068066369536e+16,
+    405.44404911994934,
+    null,
+    90.3,
+    null
+   ]
+  ]
+ }
+}
