@@ -8,6 +8,6 @@ for c in configs/closure/e1_stochastic_swap/vit_s16/e1_vit_lrdp85_const_swap_s0.
          configs/closure/o1_output_mix/vit_s16/o1_vit_lrdp85_const_omix_s0.yaml configs/closure/o1_output_mix/bert_base/o1_bert_flap90p_omix_s0.yaml; do
   python scripts/train.py --config $c --selftest
 done
-for c in configs/closure/e1_stochastic_swap/qwen2.5-0.5b/e1_qwen_flap70_swap_s0.yaml configs/closure/o1_output_mix/qwen2.5-0.5b/o1_qwen_flap70_omix_s0.yaml; do
+for c in configs/closure/e1_stochastic_swap/qwen2.5-0.5b/x3_e1_qwen_flap70_swap_s0.yaml configs/closure/o1_output_mix/qwen2.5-0.5b/x3_o1_qwen_flap70_omix_s0.yaml; do
   PYTORCH_ALLOC_CONF=expandable_segments:True python scripts/train_lm.py --config $c --selftest 2>&1 | python tests/check_selftest.py
 done

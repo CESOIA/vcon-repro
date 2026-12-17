@@ -58,12 +58,12 @@ python scripts/train.py --config configs/main/vit_s16/a31_vit_mag85_vcon_s0.yaml
 python scripts/train.py --config configs/main/vit_s16/a31_vit_mag85_std_s0.yaml
 
 # Qwen2.5-0.5B on WikiText-2, FLAP at 70%, VCON
-python scripts/train_lm.py --config configs/main/qwen2.5-0.5b/v17_flap70_vcon_s0.yaml
+python scripts/train_lm.py --config configs/main/qwen2.5-0.5b/x3_v17_flap70_vcon_s0.yaml
 ```
 
 The main keys of a config are `model`, `dataset`, `technique` (compression method), `ratio` (compression level), `method`
 (`oneshot` = fine-tuning without VCON, `vcon`), `kd` (distillation, if present), `q_epochs` (length $Q$ of the transition) and
-`seed`. If the dense starting model of ViT-S/16 or BERT is not in `$VCON_CKPT` yet, the script first fine-tunes it
+`seed` (Qwen2.5-0.5B: `steps` = 1 200 and `q_steps` = 180). If the dense starting model of ViT-S/16 or BERT is not in `$VCON_CKPT` yet, the script first fine-tunes it
 (10 epochs for ViT, 3 for BERT).
 
 To run a whole group of configs, one after the other:
@@ -71,34 +71,51 @@ To run a whole group of configs, one after the other:
 ```bash
 python scripts/run_queue.py configs/index.csv --group main      # all the runs of the main table
 python scripts/run_queue.py configs/ablations/2_q_sensitivity   # one ablation
+python scripts/run_queue.py configs/index.csv --group memory    # short runs for the peak GPU memory
 ```
+
+The analysis of the mechanism (Sec. V of the paper) has its own runner and sequence of steps: see [`mechanism/README.md`](mechanism/README.md).
 
 ## Reproduce tables and figures (no GPU)
 
-The raw logs of every run are in `results/runs/`. To rebuild all the tables and figures from them:
+The raw logs of every run are in `results/runs/` (mechanism analysis: `mechanism/runs/`). To rebuild all the tables and figures from them:
 
 ```bash
 cd analysis && ./make_all.sh
 ```
 
-The outputs go to `results/tables/` (LaTeX), `results/figures/` (PDF/PNG and pgfplots data) and `results/derived/` (CSV with
-every number). To analyze your own runs instead: `VCON_RESULTS_RUNS=$VCON_RUNS ./make_all.sh`.
+| Paper | Script | Output |
+|---|---|---|
+| Table `tab:results` (main results) | `main_table.py` | `results/tables/table_main_bestval.tex` |
+| Tables `tab:ablation-A` … `D` | `paper_tables.py` | `results/tables/ablation_{A,B,C,D}.tex` |
+| Ablation figures | `ablation_figures.py` | `results/figures/ablation_fig{A,B,C,D}.pdf` |
+| Training curves vs FLOPs | `equal_cost.py`, `training_curves.py` | `results/derived/training_curves*.csv`, `results/figures/` |
+| Table `tab:memory-size` | `memory_table.py` | `results/tables/memory.tex` |
+| Table `tab:mechanism-all` | `mechanism_table.py` | `results/tables/mechanism.tex` |
+| Training-time overhead (text of Sec. IV) | `training_time.py` | `results/derived/training_overhead.csv` |
+| Models right after compression (text of Sec. IV) | `e2_pre_finetuning.py`, `closure_tables.py` | `results/derived/compression_baselines.csv` |
+
+The values of every table produced here are identical to those of the paper. To analyze your own runs instead:
+`VCON_RESULTS_RUNS=$VCON_RUNS ./make_all.sh`.
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
 | `vcon/` | library: model and compression set-up, training loop for all the strategies, FLOPs model, datasets |
-| `scripts/` | `train.py` (ViT-S/16, BERT-base), `train_lm.py` (Qwen2.5-0.5B), `run_queue.py`, `prepare_data.py`, memory and size probes |
-| `configs/` | the config of every run: `dense/`, `main/` (main table), `ablations/`, `closure/` (stochastic swapping, logits only); `index.csv` lists them |
+| `scripts/` | `train.py` (ViT-S/16, BERT-base), `train_lm.py` (Qwen2.5-0.5B), `run_queue.py`, `prepare_data.py`, `model_sizes.py` |
+| `configs/` | the config of every run: `dense/`, `main/` (main table), `ablations/`, `closure/` (stochastic swapping, logits only), `memory/` (peak GPU memory); `index.csv` lists them |
 | `results/runs/` | raw logs of every run (evaluation intervals, curves, summaries) |
 | `analysis/` | scripts that rebuild `results/derived`, `results/tables`, `results/figures` |
+| `mechanism/` | code, configs, logs and statistics of the mechanism analysis (Sec. V) |
 | `tests/` | self-tests and `check_reproduction.py` (reruns part of a logged run and compares it with the log) |
 | `docs/` | full experimental setup: [main experiments](docs/setup_main.md), [ablations](docs/setup_ablations.md), [blending rules](docs/closure_experiments.md) |
 
 ## Reproducibility
 
-- All the runs used one NVIDIA GH200, with bf16 autocast and fp32 weights and optimizer states.
+- All the runs used one NVIDIA GH200, with bf16 autocast and fp32 weights and optimizer states, including the frozen original layers of
+  VCON. The KD teacher is in fp32 for ViT-S/16 and BERT and in bf16 for Qwen2.5-0.5B. The peak-memory runs (`configs/memory/`) store
+  both in bf16.
 - ViT-S/16 and BERT runs are reproduced bit for bit on the same GPU and software. Qwen2.5-0.5B runs do not force deterministic
   GPU kernels, so a rerun can differ slightly. `tests/check_reproduction.py` uses exact equality for ViT/BERT and a tolerance
   for Qwen:

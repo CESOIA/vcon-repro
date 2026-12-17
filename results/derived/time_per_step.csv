@@ -40,20 +40,20 @@ bert_base,GPTQ-w1,VCON,zero,246.0,0.0,0.06266,0.06311
 bert_base,GPTQ-w1,VCON+KD (pure),pos,42.0,0.0,0.09684,0.09685
 bert_base,GPTQ-w1,VCON+KD (pure),zero,246.0,0.0,0.074,0.07401
 bert_base,GPTQ-w1,std,zero,291.0,0.0,0.05756,0.05672
-bert_base,LRD,KD (pure),zero,291.0,0.0,0.06597,0.06593
-bert_base,LRD,KD+hid,zero,291.0,0.0,0.07102,0.0719
-bert_base,LRD,VCON,pos,42.0,0.0,0.08238,0.08241
-bert_base,LRD,VCON,zero,246.0,0.0,0.05845,0.0584
-bert_base,LRD,VCON+KD (pure),pos,42.0,0.0,0.09265,0.09292
-bert_base,LRD,VCON+KD (pure),zero,246.0,0.0,0.06977,0.07014
-bert_base,LRD,std,zero,291.0,0.0,0.05339,0.05259
-bert_base,SVD-LLM v2,KD (pure),zero,291.0,0.0,0.06475,0.06586
-bert_base,SVD-LLM v2,KD+hid,zero,291.0,0.0,0.07022,0.07072
-bert_base,SVD-LLM v2,VCON,pos,42.0,0.0,0.07811,0.07762
-bert_base,SVD-LLM v2,VCON,zero,246.0,0.0,0.05542,0.05514
-bert_base,SVD-LLM v2,VCON+KD (pure),pos,42.0,0.0,0.09489,0.09504
-bert_base,SVD-LLM v2,VCON+KD (pure),zero,246.0,0.0,0.07117,0.07116
-bert_base,SVD-LLM v2,std,zero,291.0,0.0,0.05231,0.05248
+bert_base,LRD,KD (pure),zero,291.0,0.0,0.12794,0.12756
+bert_base,LRD,KD+hid,zero,291.0,0.0,0.13529,0.13582
+bert_base,LRD,VCON,pos,42.0,0.0,0.14749,0.14903
+bert_base,LRD,VCON,zero,246.0,0.0,0.10468,0.1041
+bert_base,LRD,VCON+KD (pure),pos,42.0,0.0,0.17041,0.1715
+bert_base,LRD,VCON+KD (pure),zero,246.0,0.0,0.11388,0.12486
+bert_base,LRD,std,zero,291.0,0.0,0.10592,0.10632
+bert_base,SVD-LLM v2,KD (pure),zero,291.0,0.0,0.13203,0.13256
+bert_base,SVD-LLM v2,KD+hid,zero,291.0,0.0,0.13414,0.1349
+bert_base,SVD-LLM v2,VCON,pos,42.0,0.0,0.14712,0.14994
+bert_base,SVD-LLM v2,VCON,zero,246.0,0.0,0.10492,0.10684
+bert_base,SVD-LLM v2,VCON+KD (pure),pos,42.0,0.0,0.16899,0.1705
+bert_base,SVD-LLM v2,VCON+KD (pure),zero,246.0,0.0,0.12953,0.13223
+bert_base,SVD-LLM v2,std,zero,291.0,0.0,0.10693,0.10686
 bert_base,Wanda,KD (pure),zero,291.0,0.0,0.05468,0.05542
 bert_base,Wanda,KD+hid,zero,291.0,0.0,0.0584,0.05868
 bert_base,Wanda,VCON,pos,42.0,0.0,0.06954,0.06906
@@ -95,100 +95,101 @@ bert_base,unstructured (magnitude),VCON,zero,246.0,0.0,0.0459,0.04468
 bert_base,unstructured (magnitude),VCON+KD (pure),pos,42.0,0.0,0.08247,0.08196
 bert_base,unstructured (magnitude),VCON+KD (pure),zero,246.0,0.0,0.05987,0.0598
 bert_base,unstructured (magnitude),std,zero,291.0,0.0,0.04302,0.04269
-qwen2.5-0.5b,FLAP,KD (pure),zero,24.0,0.0,0.44823,0.44793
-qwen2.5-0.5b,FLAP,KD (pure) [lr0.5x],zero,24.0,0.0,0.44781,0.4479
-qwen2.5-0.5b,FLAP,KD (pure) [lr2x],zero,24.0,0.0,0.44795,0.44794
-qwen2.5-0.5b,FLAP,KD+hid,zero,24.0,0.0,0.45886,0.45777
-qwen2.5-0.5b,FLAP,KD+hid [lr0.5x],zero,24.0,0.0,0.45822,0.45752
-qwen2.5-0.5b,FLAP,KD+hid [lr2x],zero,24.0,0.0,0.45952,0.45944
-qwen2.5-0.5b,FLAP,VCON,pos,3.0,0.0,0.36159,0.36104
-qwen2.5-0.5b,FLAP,VCON,zero,18.0,0.0,0.27175,0.2713
-qwen2.5-0.5b,FLAP,VCON [Q0.25],zero,21.0,0.0,0.27199,0.27162
-qwen2.5-0.5b,FLAP,VCON [Q0.5],zero,21.0,0.0,0.27163,0.27159
-qwen2.5-0.5b,FLAP,VCON [Q2],pos,6.0,0.0,0.36287,0.36286
-qwen2.5-0.5b,FLAP,VCON [Q2],zero,15.0,0.0,0.27241,0.27275
-qwen2.5-0.5b,FLAP,VCON [cos],pos,3.0,0.0,0.36275,0.36271
-qwen2.5-0.5b,FLAP,VCON [cos],zero,18.0,0.0,0.27301,0.27309
-qwen2.5-0.5b,FLAP,VCON [lr0.5x],pos,3.0,0.0,0.36196,0.3626
-qwen2.5-0.5b,FLAP,VCON [lr0.5x],zero,18.0,0.0,0.27236,0.2726
-qwen2.5-0.5b,FLAP,VCON [lr2x],pos,3.0,0.0,0.3629,0.36314
-qwen2.5-0.5b,FLAP,VCON [lr2x],zero,18.0,0.0,0.27221,0.27216
-qwen2.5-0.5b,FLAP,VCON [step2],pos,3.0,0.0,0.3647,0.36457
-qwen2.5-0.5b,FLAP,VCON [step2],zero,18.0,0.0,0.27248,0.27258
-qwen2.5-0.5b,FLAP,VCON [step4],pos,3.0,0.0,0.36392,0.36364
-qwen2.5-0.5b,FLAP,VCON [step4],zero,18.0,0.0,0.27201,0.27174
-qwen2.5-0.5b,FLAP,VCON+KD (pure),pos,3.0,0.0,0.5378,0.53775
-qwen2.5-0.5b,FLAP,VCON+KD (pure),zero,18.0,0.0,0.44661,0.44641
-qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr0.5x],pos,3.0,0.0,0.53681,0.53699
-qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr0.5x],zero,18.0,0.0,0.44624,0.44626
-qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr2x],pos,3.0,0.0,0.53832,0.53902
-qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr2x],zero,18.0,0.0,0.44762,0.44814
-qwen2.5-0.5b,FLAP,std,zero,24.0,0.0,0.27284,0.27316
-qwen2.5-0.5b,FLAP,std [lr0.5x],zero,24.0,0.0,0.27268,0.27236
-qwen2.5-0.5b,FLAP,std [lr2x],zero,24.0,0.0,0.27252,0.27256
-qwen2.5-0.5b,FLAP,std+ramp,zero,24.0,0.0,0.27272,0.27305
-qwen2.5-0.5b,GPTQ-w1,KD (pure),zero,24.0,0.0,0.47124,0.47149
-qwen2.5-0.5b,GPTQ-w1,KD+hid,zero,24.0,0.0,0.48312,0.48355
-qwen2.5-0.5b,GPTQ-w1,VCON,pos,3.0,0.0,0.39945,0.40188
-qwen2.5-0.5b,GPTQ-w1,VCON,zero,18.0,0.0,0.29708,0.29822
-qwen2.5-0.5b,GPTQ-w1,VCON+KD (pure),pos,3.0,0.0,0.573,0.57365
-qwen2.5-0.5b,GPTQ-w1,VCON+KD (pure),zero,18.0,0.0,0.47126,0.47092
-qwen2.5-0.5b,GPTQ-w1,std,zero,24.0,0.0,0.29382,0.29376
-qwen2.5-0.5b,LRD,KD (pure),zero,24.0,0.0,0.45708,0.45627
-qwen2.5-0.5b,LRD,KD+hid,zero,24.0,8.0,0.4696,0.46955
-qwen2.5-0.5b,LRD,VCON,pos,3.0,1.0,0.38055,0.38327
-qwen2.5-0.5b,LRD,VCON,zero,18.0,6.0,0.2823,0.28314
-qwen2.5-0.5b,LRD,VCON+KD (pure),pos,3.0,0.0,0.55999,0.55978
-qwen2.5-0.5b,LRD,VCON+KD (pure),zero,18.0,0.0,0.45791,0.45782
-qwen2.5-0.5b,LRD,std,zero,24.0,5.0,0.30039,0.28134
-qwen2.5-0.5b,SVD-LLM v2,KD (pure),zero,24.0,0.0,0.45705,0.45587
-qwen2.5-0.5b,SVD-LLM v2,KD+hid,zero,24.0,0.0,0.46849,0.46742
-qwen2.5-0.5b,SVD-LLM v2,VCON,pos,3.0,0.0,0.37978,0.37992
-qwen2.5-0.5b,SVD-LLM v2,VCON,zero,18.0,0.0,0.28248,0.28275
-qwen2.5-0.5b,SVD-LLM v2,VCON+KD (pure),pos,3.0,0.0,0.55451,0.55459
-qwen2.5-0.5b,SVD-LLM v2,VCON+KD (pure),zero,18.0,0.0,0.45714,0.45765
-qwen2.5-0.5b,SVD-LLM v2,std,zero,24.0,0.0,0.28174,0.2812
-qwen2.5-0.5b,Wanda,KD (pure),zero,24.0,0.0,0.44698,0.44635
-qwen2.5-0.5b,Wanda,KD+hid,zero,24.0,0.0,0.45825,0.45758
-qwen2.5-0.5b,Wanda,VCON,pos,3.0,0.0,0.36169,0.36196
-qwen2.5-0.5b,Wanda,VCON,zero,18.0,0.0,0.27242,0.27264
-qwen2.5-0.5b,Wanda,VCON [lvl0.70],pos,3.0,0.0,0.36013,0.35936
-qwen2.5-0.5b,Wanda,VCON [lvl0.70],zero,18.0,0.0,0.27215,0.27175
-qwen2.5-0.5b,Wanda,VCON [lvl0.80],pos,3.0,0.0,0.36013,0.35983
-qwen2.5-0.5b,Wanda,VCON [lvl0.80],zero,18.0,0.0,0.27202,0.27158
-qwen2.5-0.5b,Wanda,VCON [lvl0.90],pos,3.0,0.0,0.36075,0.36115
-qwen2.5-0.5b,Wanda,VCON [lvl0.90],zero,18.0,0.0,0.27233,0.2725
-qwen2.5-0.5b,Wanda,VCON [lvl0.95],pos,3.0,0.0,0.36003,0.35944
-qwen2.5-0.5b,Wanda,VCON [lvl0.95],zero,18.0,0.0,0.27176,0.2714
-qwen2.5-0.5b,Wanda,VCON+KD (pure),pos,3.0,0.0,0.53767,0.53813
-qwen2.5-0.5b,Wanda,VCON+KD (pure),zero,18.0,0.0,0.44725,0.44768
-qwen2.5-0.5b,Wanda,gradual,zero,24.0,0.0,0.276,0.27527
-qwen2.5-0.5b,Wanda,std,zero,24.0,0.0,0.27183,0.27145
-qwen2.5-0.5b,Wanda,std [lvl0.70],zero,24.0,0.0,0.27357,0.2735
-qwen2.5-0.5b,Wanda,std [lvl0.80],zero,24.0,0.0,0.27241,0.2728
-qwen2.5-0.5b,Wanda,std [lvl0.90],zero,24.0,0.0,0.27189,0.27125
-qwen2.5-0.5b,Wanda,std [lvl0.95],zero,24.0,0.0,0.27176,0.27145
-qwen2.5-0.5b,binary,KD (pure),zero,24.0,0.0,0.47257,0.47212
-qwen2.5-0.5b,binary,KD+hid,zero,24.0,0.0,0.48127,0.48087
-qwen2.5-0.5b,binary,VCON,pos,3.0,0.0,0.39732,0.39652
-qwen2.5-0.5b,binary,VCON,zero,18.0,0.0,0.29625,0.29643
-qwen2.5-0.5b,binary,VCON+KD (pure),pos,3.0,0.0,0.57228,0.57272
-qwen2.5-0.5b,binary,VCON+KD (pure),zero,18.0,0.0,0.47007,0.46977
-qwen2.5-0.5b,binary,std,zero,24.0,0.0,0.29402,0.29383
-qwen2.5-0.5b,structured (magnitude),KD (pure),zero,24.0,0.0,0.44731,0.44658
-qwen2.5-0.5b,structured (magnitude),KD+hid,zero,24.0,0.0,0.45917,0.45895
-qwen2.5-0.5b,structured (magnitude),VCON,pos,3.0,0.0,0.36543,0.36498
-qwen2.5-0.5b,structured (magnitude),VCON,zero,18.0,0.0,0.2721,0.27153
-qwen2.5-0.5b,structured (magnitude),VCON+KD (pure),pos,3.0,0.0,0.53791,0.53748
-qwen2.5-0.5b,structured (magnitude),VCON+KD (pure),zero,18.0,0.0,0.44676,0.44639
-qwen2.5-0.5b,structured (magnitude),std,zero,24.0,0.0,0.27288,0.27322
-qwen2.5-0.5b,unstructured (magnitude),KD (pure),zero,24.0,0.0,0.44688,0.44629
-qwen2.5-0.5b,unstructured (magnitude),KD+hid,zero,24.0,0.0,0.45944,0.45898
-qwen2.5-0.5b,unstructured (magnitude),VCON,pos,3.0,0.0,0.36103,0.36066
-qwen2.5-0.5b,unstructured (magnitude),VCON,zero,18.0,0.0,0.27214,0.27193
-qwen2.5-0.5b,unstructured (magnitude),VCON+KD (pure),pos,3.0,0.0,0.53632,0.53687
-qwen2.5-0.5b,unstructured (magnitude),VCON+KD (pure),zero,18.0,0.0,0.44728,0.4478
-qwen2.5-0.5b,unstructured (magnitude),std,zero,24.0,0.0,0.27228,0.27199
+qwen2.5-0.5b,FLAP,KD (pure),zero,72.0,0.0,0.44771,0.44798
+qwen2.5-0.5b,FLAP,KD (pure) [lr0.5x],zero,72.0,0.0,0.44783,0.44829
+qwen2.5-0.5b,FLAP,KD (pure) [lr2x],zero,72.0,0.0,0.44658,0.44639
+qwen2.5-0.5b,FLAP,KD+hid,zero,72.0,0.0,0.45758,0.45749
+qwen2.5-0.5b,FLAP,KD+hid [lr0.5x],zero,72.0,0.0,0.4586,0.45864
+qwen2.5-0.5b,FLAP,KD+hid [lr2x],zero,72.0,0.0,0.45932,0.45911
+qwen2.5-0.5b,FLAP,VCON,pos,9.0,0.0,0.3618,0.36206
+qwen2.5-0.5b,FLAP,VCON,zero,60.0,0.0,0.27163,0.27167
+qwen2.5-0.5b,FLAP,VCON [Q0.25],zero,69.0,0.0,0.27259,0.27295
+qwen2.5-0.5b,FLAP,VCON [Q0.5],pos,3.0,0.0,0.36215,0.36217
+qwen2.5-0.5b,FLAP,VCON [Q0.5],zero,66.0,0.0,0.27203,0.27166
+qwen2.5-0.5b,FLAP,VCON [Q2],pos,21.0,0.0,0.36313,0.36386
+qwen2.5-0.5b,FLAP,VCON [Q2],zero,48.0,0.0,0.2723,0.27263
+qwen2.5-0.5b,FLAP,VCON [cos],pos,9.0,0.0,0.36228,0.36207
+qwen2.5-0.5b,FLAP,VCON [cos],zero,60.0,0.0,0.27187,0.27154
+qwen2.5-0.5b,FLAP,VCON [lr0.5x],pos,9.0,0.0,0.36274,0.3626
+qwen2.5-0.5b,FLAP,VCON [lr0.5x],zero,60.0,0.0,0.27229,0.27197
+qwen2.5-0.5b,FLAP,VCON [lr2x],pos,9.0,0.0,0.36307,0.36295
+qwen2.5-0.5b,FLAP,VCON [lr2x],zero,60.0,0.0,0.27246,0.2728
+qwen2.5-0.5b,FLAP,VCON [step2],pos,9.0,0.0,0.36376,0.36362
+qwen2.5-0.5b,FLAP,VCON [step2],zero,60.0,0.0,0.27209,0.27189
+qwen2.5-0.5b,FLAP,VCON [step4],pos,9.0,0.0,0.36368,0.36327
+qwen2.5-0.5b,FLAP,VCON [step4],zero,60.0,0.0,0.27207,0.27175
+qwen2.5-0.5b,FLAP,VCON+KD (pure),pos,9.0,0.0,0.53835,0.53891
+qwen2.5-0.5b,FLAP,VCON+KD (pure),zero,60.0,0.0,0.44733,0.44771
+qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr0.5x],pos,9.0,0.0,0.53765,0.53717
+qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr0.5x],zero,60.0,0.0,0.44693,0.44654
+qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr2x],pos,9.0,0.0,0.53921,0.53932
+qwen2.5-0.5b,FLAP,VCON+KD (pure) [lr2x],zero,60.0,0.0,0.44797,0.44802
+qwen2.5-0.5b,FLAP,std,zero,72.0,0.0,0.27244,0.27292
+qwen2.5-0.5b,FLAP,std [lr0.5x],zero,72.0,0.0,0.2722,0.27197
+qwen2.5-0.5b,FLAP,std [lr2x],zero,72.0,0.0,0.27271,0.27311
+qwen2.5-0.5b,FLAP,std+ramp,zero,72.0,0.0,0.27178,0.27171
+qwen2.5-0.5b,GPTQ-w1,KD (pure),zero,72.0,0.0,0.46851,0.46903
+qwen2.5-0.5b,GPTQ-w1,KD+hid,zero,72.0,0.0,0.48012,0.48016
+qwen2.5-0.5b,GPTQ-w1,VCON,pos,9.0,0.0,0.39116,0.39109
+qwen2.5-0.5b,GPTQ-w1,VCON,zero,60.0,0.0,0.29411,0.29432
+qwen2.5-0.5b,GPTQ-w1,VCON+KD (pure),pos,9.0,0.0,0.57038,0.57189
+qwen2.5-0.5b,GPTQ-w1,VCON+KD (pure),zero,60.0,0.0,0.46941,0.47026
+qwen2.5-0.5b,GPTQ-w1,std,zero,72.0,0.0,0.29365,0.29355
+qwen2.5-0.5b,LRD,KD (pure),zero,72.0,0.0,0.45628,0.45556
+qwen2.5-0.5b,LRD,KD+hid,zero,72.0,0.0,0.46801,0.46771
+qwen2.5-0.5b,LRD,VCON,pos,9.0,0.0,0.37461,0.37431
+qwen2.5-0.5b,LRD,VCON,zero,60.0,0.0,0.2817,0.28183
+qwen2.5-0.5b,LRD,VCON+KD (pure),pos,9.0,0.0,0.55036,0.55022
+qwen2.5-0.5b,LRD,VCON+KD (pure),zero,60.0,0.0,0.45549,0.45547
+qwen2.5-0.5b,LRD,std,zero,72.0,0.0,0.28193,0.28148
+qwen2.5-0.5b,SVD-LLM v2,KD (pure),zero,72.0,0.0,0.45783,0.45773
+qwen2.5-0.5b,SVD-LLM v2,KD+hid,zero,72.0,0.0,0.46772,0.46698
+qwen2.5-0.5b,SVD-LLM v2,VCON,pos,9.0,0.0,0.37587,0.37596
+qwen2.5-0.5b,SVD-LLM v2,VCON,zero,60.0,0.0,0.28176,0.28159
+qwen2.5-0.5b,SVD-LLM v2,VCON+KD (pure),pos,9.0,0.0,0.55063,0.55089
+qwen2.5-0.5b,SVD-LLM v2,VCON+KD (pure),zero,60.0,0.0,0.45726,0.45778
+qwen2.5-0.5b,SVD-LLM v2,std,zero,72.0,0.0,0.28182,0.28139
+qwen2.5-0.5b,Wanda,KD (pure),zero,72.0,0.0,0.448,0.44783
+qwen2.5-0.5b,Wanda,KD+hid,zero,72.0,0.0,0.45868,0.45891
+qwen2.5-0.5b,Wanda,VCON,pos,9.0,0.0,0.36079,0.36126
+qwen2.5-0.5b,Wanda,VCON,zero,60.0,0.0,0.27153,0.27151
+qwen2.5-0.5b,Wanda,VCON [lvl0.70],pos,9.0,0.0,0.36286,0.36324
+qwen2.5-0.5b,Wanda,VCON [lvl0.70],zero,60.0,0.0,0.2733,0.27332
+qwen2.5-0.5b,Wanda,VCON [lvl0.80],pos,9.0,0.0,0.36059,0.3608
+qwen2.5-0.5b,Wanda,VCON [lvl0.80],zero,60.0,0.0,0.27156,0.27151
+qwen2.5-0.5b,Wanda,VCON [lvl0.90],pos,9.0,0.0,0.36118,0.36091
+qwen2.5-0.5b,Wanda,VCON [lvl0.90],zero,60.0,0.0,0.27198,0.27154
+qwen2.5-0.5b,Wanda,VCON [lvl0.95],pos,9.0,0.0,0.36154,0.36127
+qwen2.5-0.5b,Wanda,VCON [lvl0.95],zero,60.0,0.0,0.27211,0.27245
+qwen2.5-0.5b,Wanda,VCON+KD (pure),pos,9.0,0.0,0.53571,0.53575
+qwen2.5-0.5b,Wanda,VCON+KD (pure),zero,60.0,0.0,0.44619,0.44614
+qwen2.5-0.5b,Wanda,gradual,zero,72.0,0.0,0.27488,0.27404
+qwen2.5-0.5b,Wanda,std,zero,72.0,0.0,0.27146,0.27135
+qwen2.5-0.5b,Wanda,std [lvl0.70],zero,72.0,0.0,0.27218,0.27195
+qwen2.5-0.5b,Wanda,std [lvl0.80],zero,72.0,0.0,0.27313,0.27311
+qwen2.5-0.5b,Wanda,std [lvl0.90],zero,72.0,0.0,0.2723,0.27268
+qwen2.5-0.5b,Wanda,std [lvl0.95],zero,72.0,0.0,0.27177,0.27135
+qwen2.5-0.5b,binary,KD (pure),zero,72.0,0.0,0.46902,0.46895
+qwen2.5-0.5b,binary,KD+hid,zero,72.0,0.0,0.47862,0.47814
+qwen2.5-0.5b,binary,VCON,pos,9.0,0.0,0.39513,0.39524
+qwen2.5-0.5b,binary,VCON,zero,60.0,0.0,0.29487,0.29481
+qwen2.5-0.5b,binary,VCON+KD (pure),pos,9.0,0.0,0.57148,0.56978
+qwen2.5-0.5b,binary,VCON+KD (pure),zero,60.0,0.0,0.4705,0.47001
+qwen2.5-0.5b,binary,std,zero,72.0,0.0,0.29406,0.29432
+qwen2.5-0.5b,structured (magnitude),KD (pure),zero,72.0,0.0,0.44701,0.44634
+qwen2.5-0.5b,structured (magnitude),KD+hid,zero,72.0,0.0,0.45802,0.45733
+qwen2.5-0.5b,structured (magnitude),VCON,pos,9.0,0.0,0.36361,0.36404
+qwen2.5-0.5b,structured (magnitude),VCON,zero,60.0,0.0,0.27219,0.27197
+qwen2.5-0.5b,structured (magnitude),VCON+KD (pure),pos,9.0,0.0,0.53968,0.53959
+qwen2.5-0.5b,structured (magnitude),VCON+KD (pure),zero,60.0,0.0,0.44814,0.44813
+qwen2.5-0.5b,structured (magnitude),std,zero,72.0,0.0,0.27258,0.27287
+qwen2.5-0.5b,unstructured (magnitude),KD (pure),zero,72.0,0.0,0.4465,0.44612
+qwen2.5-0.5b,unstructured (magnitude),KD+hid,zero,72.0,0.0,0.45807,0.45755
+qwen2.5-0.5b,unstructured (magnitude),VCON,pos,9.0,0.0,0.36202,0.36194
+qwen2.5-0.5b,unstructured (magnitude),VCON,zero,60.0,0.0,0.27249,0.27271
+qwen2.5-0.5b,unstructured (magnitude),VCON+KD (pure),pos,9.0,0.0,0.53714,0.53656
+qwen2.5-0.5b,unstructured (magnitude),VCON+KD (pure),zero,60.0,0.0,0.44714,0.44757
+qwen2.5-0.5b,unstructured (magnitude),std,zero,72.0,0.0,0.2721,0.27242
 vit_s16,FLAP,KD (pure),zero,339.0,0.0,0.05034,0.05041
 vit_s16,FLAP,KD+hid,zero,339.0,0.0,0.0544,0.05421
 vit_s16,FLAP,VCON,pos,66.0,0.0,0.06567,0.06544

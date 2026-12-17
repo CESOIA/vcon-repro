@@ -1,0 +1,27 @@
+atom: A50
+id: a50_a31_bert_lrd90_kdh_s2
+method: oneshot
+seed: 2
+model: bert_base
+dataset: qnli
+technique: lrdp
+ratio: 0.9
+base_epochs: 3
+base_lr: 2.0e-05
+epochs: 12
+batch_size: 32
+lr: 2.0e-05
+lr_warmup_start: 1.0e-06
+warmup_epochs: 0.3
+wd: 0.01
+mixup: 0.0
+log_theory: false
+sched: constant
+val_holdout: 2000
+ema: 0.999
+eval_steps: 400
+lrd_method: svd
+kd:
+  alpha: 1.0
+  tau: 1.0
+  hidden: 1.0

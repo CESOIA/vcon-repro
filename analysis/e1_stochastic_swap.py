@@ -20,7 +20,7 @@ from vcon.swap import SWAP_SEED_OFFSET
 CELLS = {  # model: method, level, swap run-id prefix, units per layer, attention / MLP unit indices, consumer indices, layers
     "vit_s16": dict(method="SVD-LLM v2", level=0.85, pre="e1_vit_lrdp85_const_swap", per=6, attn=[0, 1, 2, 3], mlp=[4, 5], co=3, cm=5, L=12),
     "bert_base": dict(method="FLAP", level=0.90, pre="e1_bert_flap90p_swap", per=6, attn=[0, 1, 2, 3], mlp=[4, 5], co=3, cm=5, L=12),
-    "qwen2.5-0.5b": dict(method="FLAP", level=0.70, pre="e1_qwen_flap70_swap", per=7, attn=[0, 1, 2, 3], mlp=[4, 5, 6], co=3, cm=6, L=24),
+    "qwen2.5-0.5b": dict(method="FLAP", level=0.70, pre="x3_e1_qwen_flap70_swap", per=7, attn=[0, 1, 2, 3], mlp=[4, 5, 6], co=3, cm=6, L=24),
 }
 SOGLIA = AEC.SOGLIA
 

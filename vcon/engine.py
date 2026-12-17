@@ -65,11 +65,14 @@ def configure(manager, name, technique, ratio, method, pools=False):
             manager.set("unstructured_pruning", "granularity", int(ratio), criteria=c)
             manager.set("unstructured_pruning", "ratio", 1.0 - 1.0 / ratio, criteria=c)
         return
-    if technique == "lrdp":  # LRD at equal parameter budget: `ratio` = fraction of parameters removed, uniform rank per matrix
+    if technique == "lrdp":  # LRD at equal parameter budget: `ratio` = fraction of parameters removed, rank computed from the shape of EACH matrix
+        # (in BERT the criterion "output.dense" matches both attention.output.dense 768x768 and the MLP output.dense 768x3072; an earlier version
+        # used the shape of the first match for both. The BERT LRD / SVD-LLM v2 runs of the paper (configs a50_*) use the per-matrix rank;
+        # in ViT-S/16 every criterion matches matrices of a single shape, so the two versions coincide.)
         for c in SPECS[name]["targets"]:
-            w = next(iter(manager.iter_filtered(criteria=c))).get_compression_module().weight
-            out, inp = w.shape
-            manager.set("lrd", "rank", max(int((1 - ratio) * out * inp / (out + inp)), 1), criteria=c)
+            for sch in manager.iter_filtered(criteria=c):
+                out, inp = sch.get_compression_module().weight.shape
+                manager.set("lrd", "rank", max(int((1 - ratio) * out * inp / (out + inp)), 1), criteria=sch.path)
         return
     if technique == "wanda":  # Wanda unstructured pruning, `ratio` = fraction of weights zeroed per neuron
         for c in SPECS[name]["targets"]:
@@ -174,6 +177,18 @@ def train(model, manager, cfg, tr, te, outdir, flops, vcon, va=None, teacher=Non
     intervals, last_step, n_pos = [], 0, 0
     if eval_steps:
         teG = (te[0].to(dev), te[1].to(dev)); vaG = (va[0].to(dev), va[1].to(dev))
+    if cfg.get("orig_bf16"):  # memory measurement (Table of peak GPU memory): frozen original layers of VCON and KD teacher stored in bf16
+        def _chk():  # output of the blended model at beta = 0.5, to check that the cast does not change it (autocast already ran them in bf16)
+            manager.set_vcon_beta(0.5); model.eval()
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16): o_ = model(**inputs(cfg['model'], x_all[:8])).logits.float().cpu()
+            model.train(); return o_
+        if vcon:
+            o1_ = _chk()
+            for m_ in model.modules():
+                if type(m_).__name__ == "VCONBlock": m_.block_a.to(torch.bfloat16)
+            print(f"[{cfg['id']}] CASTDIFF {(o1_ - _chk()).abs().max().item():.3e}", flush=True); manager.set_vcon_beta(1.0)
+        if teacher is not None: teacher.to(torch.bfloat16)
+        torch.cuda.empty_cache()
     sw = SwapController(model, Q, cfg['seed']) if swap else None
     n_z1 = n_units = 0  # realised fraction of z = 1 per interval
     if probe:
@@ -249,6 +264,7 @@ def train(model, manager, cfg, tr, te, outdir, flops, vcon, va=None, teacher=Non
             if beta is not None and beta > 0: n_pos += 1
             if eval_steps and (step % eval_steps == 0 or step == T):
                 torch.cuda.synchronize(); seg = time.time() - t_seg; t_train += seg
+                print(f"[{cfg['id']}] TRAINPEAK {torch.cuda.max_memory_allocated() / 2**30:.2f}", flush=True)  # peak of the training steps only, before validation
                 rec = dict(step=step, epoch=round(step / spe, 4), flops=flops_total, train_time_s=t_train, interval_time_s=seg,
                            interval_steps=step - last_step, interval_steps_beta_pos=n_pos - sum(r_["interval_steps_beta_pos"] for r_ in intervals), beta=beta)
                 if gradual is not None: rec["density"] = round(gradual.density(), 5)

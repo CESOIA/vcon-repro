@@ -1,0 +1,32 @@
+atom: LW19
+id: lw19_tr_spanI_mapV_s0
+model: vit_s16
+dataset: cifar100
+technique: lrdp
+ratio: 0.85
+method: oneshot
+seed: 0
+base_epochs: 10
+base_lr: 0.0001
+epochs: 19
+batch_size: 128
+lr: 0.0001
+lr_warmup_start: 1.0e-06
+warmup_epochs: 0.05
+wd: 0.05
+mixup: 0.2
+log_theory: false
+sched: constant
+val_holdout: 2000
+ema: 0.9975
+eval_steps: 200
+lrd_method: svd
+profile: false
+profile_n: 256
+note: ripetizione con profilo v2 (metriche assolute e coseno); risultati identici
+  a lw_p2_*
+save_steps: []
+init_from:
+- - lw18_mk_spanI_mapV
+  - 4600
+  - all

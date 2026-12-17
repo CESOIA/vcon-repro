@@ -12,7 +12,7 @@ import numpy as np, pandas as pd
 from common import RUNS, DER
 from e1_stochastic_swap import CELLS, saving_parts, SOGLIA
 
-PRE = {"vit_s16": "o1_vit_lrdp85_const_omix", "bert_base": "o1_bert_flap90p_omix", "qwen2.5-0.5b": "o1_qwen_flap70_omix"}
+PRE = {"vit_s16": "o1_vit_lrdp85_const_omix", "bert_base": "o1_bert_flap90p_omix", "qwen2.5-0.5b": "x3_o1_qwen_flap70_omix"}
 
 
 def main():

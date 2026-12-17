@@ -9,11 +9,17 @@
 | `runs/qwen/<run_id>.csv` | Qwen: as `intervals.csv`, with `val_loss` (held-out WikiText-2 train tail) and `test_wiki_ppl` |
 | `runs/qwen/<run_id>_swap_history.json` | Qwen stochastic_swap: draws per step |
 | `runs/runs_vitbert.csv`, `runs/qwen/runs_qwen.csv` | one row per run: final metric, time, peak memory, counted FLOPs (Qwen: also perplexity before fine-tuning and C4 perplexity) |
-| `runs/memory_raw.csv`, `runs/memory_gpu_before.txt` | E3 memory probes (`scripts/memory_probes.py`) and number of processes on the GPU before each probe |
-| `runs/model_sizes.csv` | E4 parameters and sizes (`scripts/model_sizes.py`) |
+| `runs/memory_bf16.csv` | peak GPU memory of the short runs of `configs/memory/` (`TRAINPEAK` of their logs; `castdiff` = change of the blended output when the original layers are cast to bf16) |
+| `runs/model_sizes.csv` | parameters and sizes (`scripts/model_sizes.py`, not in the paper) |
 | `derived/all_results.csv` | one row per run with the parameters of its config (`analysis/collect.py`) |
 | `derived/equal_cost_curves.csv` | every evaluation point with theoretical FLOPs (structural savings of pruning subtracted) and modelled time |
 | `derived/bestval_points.csv`, `derived/ablation_<n>_bestval.csv` | selected step and test value per run |
-| `derived/e1_*`, `derived/o1_*`, `derived/compression_baselines.csv`, `derived/memory.csv` | closure experiments |
+| `derived/e1_*`, `derived/o1_*`, `derived/compression_baselines.csv` | stochastic swapping, logits only, models right after compression |
+| `derived/ablation_groups.csv` | every (model, method, level, strategy, variant) group with mean and std (`analysis/paper_tables.py`) |
+| `derived/training_overhead.csv` | time per step in and after the transition and training-time overhead over std (`analysis/training_time.py`) |
+| `tables/table_main_bestval.tex` | `tab:results` |
+| `tables/ablation_{A,B,C,D}.tex` | `tab:ablation-A` … `tab:ablation-D` |
+| `tables/memory.tex`, `tables/mechanism.tex` | `tab:memory-size`, `tab:mechanism-all` (inputs of the latter in `mechanism/`) |
+| `tables/table_dense_compressed.tex` | test value of the dense and compressed models before fine-tuning |
 
-Qwen OneCycle runs of ablation 6 (`v10_*`, `v21_*`) have no intermediate evaluations: only their final value is logged.
+Qwen OneCycle runs of ablation 6 (`x3_v10_*`, `x3_v21_*`) have no intermediate evaluations: only their final value is logged.

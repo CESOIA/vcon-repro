@@ -1,0 +1,27 @@
+atom: X3
+id: x3_v14_lrd70_kdh_s0
+method: oneshot
+technique: lrd
+ratio: 0.7
+seed: 0
+qt: 0.2
+steps: 1200
+seq_len: 2048
+micro_bs: 4
+accum: 2
+lr: 5.0e-05
+warmup: 0.05
+wd: 0.0
+theta_frozen: true
+train_data: wiki
+results: runs_3x.csv
+zeroshot: false
+sched: constant
+ema: 0.97
+eval_every: 50
+warmup_ref: 300
+lrd_method: svd
+kd:
+  alpha: 1.0
+  tau: 1.0
+  hidden: 1.0

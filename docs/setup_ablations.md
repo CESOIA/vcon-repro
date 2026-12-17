@@ -8,7 +8,7 @@ All ablations start from the main protocol described in `docs/setup_main.md` and
 
 **Separation from the main table:** ablation runs carry an `abl` key in their config (for example `abl: Q0.5`), which becomes the suffix of the arm name ("VCON [Q0.5]"). They are excluded from the main table and analyzed separately:
 - `analysis/ablation_bestval.py <n>` → `results/derived/ablation_<n>_bestval.csv`;
-- table from `analysis/ablation_table.py` → `results/tables/ablation_table.tex`;
+- tables from `analysis/paper_tables.py` → `results/tables/ablation_{A,B,C,D}.tex`;
 - figures from `analysis/ablation_figures.py` → `results/figures/ablation_fig{A,B,C,D}.pdf` and `results/figures/pgfplots_ablation/`.
 
 The exceptions are std+ramp (ablation 1), identified by `lr_ramp_epochs` / `lr_ramp_steps`, and gradual (ablation 8), identified by `gradual`.
@@ -44,10 +44,10 @@ lr_t = lr · max( min(1, (t+1)/W) · min(1, (t+1)/R), 1e-6/lr ),  with R = Q
 
 | | ViT | BERT | Qwen |
 |---|---|---|---|
-| Ramp | `lr_ramp_epochs: 12` = 4 500 steps | `lr_ramp_epochs: 1.8` = 5 778 steps | `lr_ramp_steps: 60` |
+| Ramp | `lr_ramp_epochs: 12` = 4 500 steps | `lr_ramp_epochs: 1.8` = 5 778 steps | `lr_ramp_steps: 180` |
 
 - **What stays the same:** the rest of the main protocol (peak lr, EMA, T, evaluation).
-- **Runs:** A37 (ViT, BERT) and V18 (Qwen), 3 cells × 3 seeds = **9 runs**.
+- **Runs:** A37 (ViT, BERT) and `x3_v18` (Qwen), 3 cells × 3 seeds = **9 runs**.
 - **Reference rows:** the main std and VCON runs of the weak cell ("no ramp").
 - **Limitation to state:** with AdamW, scaling the gradient is not equivalent to scaling the lr. The control answers "is it just a warm-up of length Q?".
 
@@ -57,13 +57,13 @@ VCON arm only. The blending length Q is varied with T fixed:
 
 | Q | ViT | BERT | Qwen |
 |---|---|---|---|
-| ×0.25 | 3 epochs = 1 125 steps | 0.45 epochs = 1 444 steps | 15 steps |
-| ×0.5 | 6 epochs = 2 250 steps | 0.9 epochs = 2 889 steps | 30 steps |
-| ×1 (main) | 12 epochs = 4 500 steps | 1.8 epochs = 5 778 steps | 60 steps |
-| ×2 | 24 epochs = 9 000 steps | 3.6 epochs = 11 556 steps | 120 steps |
+| ×0.25 | 3 epochs = 1 125 steps | 0.45 epochs = 1 444 steps | 45 steps |
+| ×0.5 | 6 epochs = 2 250 steps | 0.9 epochs = 2 889 steps | 90 steps |
+| ×1 (main) | 12 epochs = 4 500 steps | 1.8 epochs = 5 778 steps | 180 steps |
+| ×2 | 24 epochs = 9 000 steps | 3.6 epochs = 11 556 steps | 360 steps |
 
 - **Configuration:** keys `q_epochs` (ViT/BERT) and `q_steps` (Qwen); `abl: Q0.25 | Q0.5 | Q2`.
-- **Runs:** A38 and V19, 3 values × 3 cells × 3 seeds = **27 runs**.
+- **Runs:** A38 and `x3_v19`, 3 values × 3 cells × 3 seeds = **27 runs**.
 - **×1 row:** the main VCON run.
 
 ## Ablation 7 — Scheduling of β (figA)
@@ -78,7 +78,7 @@ VCON arm only. Q as in the main protocol; the shape of β_t changes for t < Q (�
 | 2 steps | 1 − (⌊2x⌋ + 0.5)/2 → 0.75, 0.25 | `beta_shape: step2` |
 
 - **Steps:** each step takes the value of the linear ramp at the centre of its segment.
-- **Runs:** A39 and V20, 3 shapes × 3 cells × 3 seeds = **27 runs**.
+- **Runs:** A39 and `x3_v20`, 3 shapes × 3 cells × 3 seeds = **27 runs**.
 - **Limitation to state:** even with steps, VCON mixes the dense and compressed outputs. It does not remove weights permanently the way a true iterative method does (ablation 8 covers that comparison).
 
 ## Ablation 4 — Learning rate value (figB)
@@ -92,11 +92,10 @@ All 5 arms (std, KD, KD+hid, VCON, VCON+KD), with the lr multiplied by 0.5 and b
 | ×2 | 2e-4 | 4e-5 | 1e-4 |
 
 - **Configuration:** `abl: lr0.5x | lr2x`.
-- **Runs:** A42 (ViT, BERT) and V23 (Qwen), 2 values × 5 arms × 3 cells × 3 seeds = **90 runs**.
+- **Runs:** A42 (ViT, BERT) and `x3_v23` (Qwen), 2 values × 5 arms × 3 cells × 3 seeds = **90 runs**.
 - **×1 row:** the 5 main arms.
 - **Rationale:** KD and KD+hid use the lr chosen for std. The ablation allows each arm to be compared at its best lr (fairness criterion: a different lr is acceptable if the conclusion holds across all seeds).
 - **In figB:** in the std/VCON subplot and in the KD+hid / KD+VCON subplot. Plain KD was measured but is not in the figure.
-- **Status:** the queue was still running the last seed-2 runs (BERT and Qwen).
 
 ## Ablation 6 — Scheduling of learning rate (figC)
 
@@ -106,19 +105,19 @@ All 5 arms (std, KD, KD+hid, VCON, VCON+KD), with the lr multiplied by 0.5 and b
 - A27: BERT std and VCON (6 runs);
 - A40: BERT KD, KD+hid, VCON+KD (9 runs);
 - A44: ViT, all 5 arms (15 runs);
-- V10: Qwen std and VCON (6 runs);
-- V21: Qwen KD, KD+hid, VCON+KD (9 runs).
+- `x3_v10`: Qwen std and VCON (6 runs);
+- `x3_v21`: Qwen KD, KD+hid, VCON+KD (9 runs).
 
 **OneCycle details** (`torch.optim.lr_scheduler.OneCycleLR`): cosine annealing, `final_div_factor` 1e4, and `cycle_momentum` enabled, so AdamW's β1 cycles between 0.85 and 0.95.
 
-| | ViT (A44) | BERT (A27, A40) | Qwen (V10, V21) |
+| | ViT (A44) | BERT (A27, A40) | Qwen (`x3_v10`, `x3_v21`) |
 |---|---|---|---|
 | Peak lr | 1e-4 | 2e-5 | 5e-5 |
 | Initial lr | 1e-6 | 1e-6 | 1e-6 |
-| `pct_start` | 1/60 (1 epoch) | 0.025 (0.3 epochs) | 0.05 (20 steps) |
-| T | 22 500 | 38 520 | 400 |
+| `pct_start` | 1/60 (1 epoch) | 0.025 (0.3 epochs) | 0.05 (60 steps) |
+| T | 22 500 | 38 520 | 1 200 |
 | EMA | no | no | no |
-| Q (VCON) | 12 epochs = 4 500 steps | 1.8 epochs = 5 778 steps | qt 0.15 × 400 = 60 steps |
+| Q (VCON) | 12 epochs = 4 500 steps | 1.8 epochs = 5 778 steps | qt 0.15 × 1 200 = 180 steps |
 | Validation | 2 000 training examples | 2 000 training examples | none: training uses the whole WikiText-2 train split (2 518 525 tokens) |
 | Evaluations | every 200 steps | every 400 steps | at the end only |
 
@@ -142,10 +141,10 @@ Everything else (batch size, weight decay, mixup, clipping, KD, compression) is 
 
 | | ViT | BERT | Qwen |
 |---|---|---|---|
-| Q | 4 500 steps | 5 778 steps | 60 steps |
+| Q | 4 500 steps | 5 778 steps | 180 steps |
 
 - **Cost:** the same as std. Wanda's FLOPs are counted as dense.
-- **Runs:** A43 (ViT, BERT) and V24 (Qwen), 3 cells × 3 seeds = **9 runs**.
+- **Runs:** A43 (ViT, BERT) and `x3_v24` (Qwen), 3 cells × 3 seeds = **9 runs**.
 - **Reference rows:** the main std and VCON runs of the Wanda cell.
 - **Nature of the comparison:** this is not an adapted method from the literature, but the gradual counterpart of the same compression.
 
@@ -155,11 +154,11 @@ Wanda at different levels, std and VCON arms, everything else as in the main pro
 
 | | ViT | BERT | Qwen |
 |---|---|---|---|
-| New levels (A41 / V22) | 0.70, 0.80, 0.90, 0.95 | 0.70, 0.80, 0.85, 0.95 | 0.70, 0.80, 0.90, 0.95 |
+| New levels (A41 / `x3_v22`) | 0.70, 0.80, 0.90, 0.95 | 0.70, 0.80, 0.85, 0.95 | 0.70, 0.80, 0.90, 0.95 |
 | Table level (main runs) | 0.85 | 0.90 | 0.85 |
 
 - **Configuration:** `abl: lvl0.70 | …`.
-- **Runs:** A41 (ViT, BERT, 48 runs) and V22 (Qwen, 24 runs), i.e. 4 levels × 2 arms × 3 models × 3 seeds = **72 runs**.
+- **Runs:** A41 (ViT, BERT, 48 runs) and `x3_v22` (Qwen, 24 runs), i.e. 4 levels × 2 arms × 3 models × 3 seeds = **72 runs**.
 
 ## Ablations not run (decisions)
 
@@ -172,11 +171,11 @@ Wanda at different levels, std and VCON arms, everything else as in the main pro
 
 | Ablation | Atoms | Runs |
 |---|---|---|
-| 1 Potential warmup effect of VCON | A37, V18 | 9 |
-| 2 Sensitivity to Q | A38, V19 | 27 |
-| 3 Compression level | A41, V22 | 72 |
-| 4 Learning rate value | A42, V23 | 90 |
-| 6 Scheduling of learning rate | A27, A40, A44, V10, V21 | 45 |
-| 7 Scheduling of β | A39, V20 | 27 |
-| 8 Comparison with iterative pruning | A43, V24 | 9 |
+| 1 Potential warmup effect of VCON | A37, `x3_v18` | 9 |
+| 2 Sensitivity to Q | A38, `x3_v19` | 27 |
+| 3 Compression level | A41, `x3_v22` | 72 |
+| 4 Learning rate value | A42, `x3_v23` | 90 |
+| 6 Scheduling of learning rate | A27, A40, A44, `x3_v10`, `x3_v21` | 45 |
+| 7 Scheduling of β | A39, `x3_v20` | 27 |
+| 8 Comparison with iterative pruning | A43, `x3_v24` | 9 |
 | **Total** | | **279** |

@@ -1,0 +1,29 @@
+atom: MEMBF16
+id: membf16_bert_kdh
+method: oneshot
+seed: 0
+model: bert_base
+dataset: qnli
+technique: flap
+ratio: 0.9
+base_epochs: 3
+base_lr: 2.0e-05
+epochs: 1
+batch_size: 32
+lr: 2.0e-05
+lr_warmup_start: 1.0e-06
+warmup_epochs: 0.3
+wd: 0.01
+mixup: 0.0
+log_theory: false
+sched: constant
+val_holdout: 2000
+ema: 0.999
+eval_steps: 12
+flap_pools: true
+kd:
+  alpha: 1.0
+  tau: 1.0
+  hidden: 1.0
+spe_cap: 12
+orig_bf16: true

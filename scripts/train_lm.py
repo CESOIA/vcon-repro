@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Train one Qwen2.5-0.5B run (WikiText-2 language modelling) from a YAML config.
 
-    python scripts/train_lm.py --config configs/main/qwen2.5-0.5b/v14_mag85_std_s0.yaml
+    python scripts/train_lm.py --config configs/main/qwen2.5-0.5b/x3_v14_mag85_std_s0.yaml
     python scripts/train_lm.py --config <cfg> --probe START WARM MEASURE --probe-tag TAG   # peak-memory probe (no evaluation)
     python scripts/train_lm.py --config <cfg> --selftest                                    # checks of stochastic_swap / output_mix
     python scripts/train_lm.py --config <cfg> --stop-at-step N                              # verification: stop after N steps
@@ -38,6 +38,45 @@ def beta_at(step, Q, shape="linear"):
     if shape.startswith("step"):
         k = int(shape[4:]); return 1.0 - (math.floor(k * x) + 0.5) / k
     return 1.0 - x
+
+
+class _ChunkedKL(torch.autograd.Function):
+    """KL(teacher||student) on the logits, in chunks of tokens, without fp32 copies of the whole vocabulary (memory measurement, `kd_chunk`).
+    Equal to F.kl_div(log_softmax(s/tau), softmax(t/tau), 'batchmean') * tau^2; the gradient (softmax(s/tau) - softmax(t/tau)) * tau / N is
+    recomputed in chunks in the backward pass."""
+    @staticmethod
+    def forward(ctx, s, t, tau, chunk):
+        N = s.shape[0]; tot = s.new_zeros((), dtype=torch.float32)
+        for i in range(0, N, chunk):
+            ls = F.log_softmax(s[i:i + chunk].float() / tau, -1); lt = F.log_softmax(t[i:i + chunk].float() / tau, -1)
+            tot += (lt.exp() * (lt - ls)).sum()
+        ctx.save_for_backward(s, t); ctx.tau, ctx.chunk = tau, chunk
+        return tot / N * tau * tau
+
+    @staticmethod
+    def backward(ctx, g):
+        s, t = ctx.saved_tensors; tau, chunk = ctx.tau, ctx.chunk; N = s.shape[0]; gs = torch.empty_like(s)
+        for i in range(0, N, chunk):
+            gs[i:i + chunk] = ((F.softmax(s[i:i + chunk].float() / tau, -1) - F.softmax(t[i:i + chunk].float() / tau, -1)) * (g * tau / N)).to(s.dtype)
+        return gs, None, None, None
+
+
+class _ChunkedCE(torch.autograd.Function):
+    """Mean cross-entropy on the logits in chunks of tokens, without fp32 copies of the whole vocabulary (`ce_chunk`)."""
+    @staticmethod
+    def forward(ctx, s, y, chunk):
+        N = s.shape[0]; tot = s.new_zeros((), dtype=torch.float32)
+        for i in range(0, N, chunk): tot += F.cross_entropy(s[i:i + chunk].float(), y[i:i + chunk], reduction="sum")
+        ctx.save_for_backward(s, y); ctx.chunk = chunk
+        return tot / N
+
+    @staticmethod
+    def backward(ctx, g):
+        s, y = ctx.saved_tensors; N = s.shape[0]; gs = torch.empty_like(s)
+        for i in range(0, N, ctx.chunk):
+            p = F.softmax(s[i:i + ctx.chunk].float(), -1); yy = y[i:i + ctx.chunk, None]
+            p.scatter_add_(1, yy, -torch.ones_like(yy, dtype=p.dtype)); gs[i:i + ctx.chunk] = (p * (g / N)).to(s.dtype)
+        return gs, None, None
 
 
 def c4_ppl(model, seq=2048):
@@ -292,6 +331,18 @@ def main():
     print(f"[{rid}] FLOPs/step: {fl}", flush=True)
     if vcon: mgr.set_vcon_beta(1.0)
 
+    if cfg.get("orig_bf16"):  # memory measurement: frozen original layers of VCON and KD teacher in bf16 (the main runs keep VCON's in fp32)
+        def _chk():
+            mgr.set_vcon_beta(0.5); model.eval()
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16): o_ = model(**dict(input_ids=micro()[:1] * 0 + 100)).logits.float().cpu()
+            model.train(); return o_
+        if vcon:
+            o1_ = _chk()
+            for m_ in model.modules():
+                if type(m_).__name__ == "VCONBlock": m_.block_a.to(torch.bfloat16)
+            print(f"[{cfg['id']}] CASTDIFF {(o1_ - _chk()).abs().max().item():.3e}", flush=True); mgr.set_vcon_beta(1.0)
+        if teacher is not None: teacher.to(torch.bfloat16)
+        torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats(); torch.cuda.synchronize(); t0 = t_seg = time.time(); total = 0.0; t_eval = 0.0; t_cum = 0.0; n_pos = 0; last = 0; intervals = []
     done = T
     for step in range(T):
@@ -317,16 +368,22 @@ def main():
                 else:
                     out = model(input_ids=x, output_hidden_states=True) if hid else model(input_ids=x)
                     lg = out.logits
-            loss = F.cross_entropy(lg[:, :-1].float().reshape(-1, lg.shape[-1]), x[:, 1:].reshape(-1)) / acc
+            kch = cfg.get("kd_chunk") if teacher is not None else None  # memory measurement: KD loss in chunks; with alpha = 1 the CE has weight 0 and is skipped
+            if kch and cfg["kd"].get("alpha", 1.0) == 1.0: loss = lg.new_zeros((), dtype=torch.float32)
+            elif cfg.get("ce_chunk"): loss = _ChunkedCE.apply(lg[:, :-1].reshape(-1, lg.shape[-1]), x[:, 1:].reshape(-1), int(cfg["ce_chunk"])) / acc
+            else: loss = F.cross_entropy(lg[:, :-1].float().reshape(-1, lg.shape[-1]), x[:, 1:].reshape(-1)) / acc
             if teacher is not None:  # logit distillation: alpha*tau^2*KL(teacher||student) + (1-alpha)*CE
                 with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16):
                     tout = teacher(input_ids=x, output_hidden_states=True) if hid else teacher(input_ids=x)
-                    tg = tout.logits[:, :-1].float()
+                    tg = tout.logits[:, :-1] if kch else tout.logits[:, :-1].float()
                 tau, al = cfg["kd"].get("tau", 1.0), cfg["kd"].get("alpha", 1.0)
-                kl = F.kl_div(F.log_softmax(lg[:, :-1].float().reshape(-1, lg.shape[-1]) / tau, -1), F.softmax(tg.reshape(-1, tg.shape[-1]) / tau, -1), reduction="batchmean") * tau * tau / acc
+                if kch:  # a single copy of the teacher logits (ModelOutput also keeps them in its dict)
+                    tg = tg.reshape(-1, tg.shape[-1]); ths_ = tout.hidden_states if hid else None; tout = None
+                    kl = _ChunkedKL.apply(lg[:, :-1].reshape(-1, lg.shape[-1]), tg, tau, int(kch)) / acc
+                else: kl = F.kl_div(F.log_softmax(lg[:, :-1].float().reshape(-1, lg.shape[-1]) / tau, -1), F.softmax(tg.reshape(-1, tg.shape[-1]) / tau, -1), reduction="batchmean") * tau * tau / acc
                 loss = al * kl + (1 - al) * loss
                 if hid:  # normalised MSE per block: ||h_s - h_t||^2 / ||h_t||^2, averaged over blocks
-                    hl = sum(((a_.float() - b_.float()) ** 2).sum() / (b_.float() ** 2).sum().clamp_min(1e-6) for a_, b_ in zip(out.hidden_states[1:], tout.hidden_states[1:])) / (len(out.hidden_states) - 1) / acc
+                    hl = sum(((a_.float() - b_.float()) ** 2).sum() / (b_.float() ** 2).sum().clamp_min(1e-6) for a_, b_ in zip(out.hidden_states[1:], (ths_ if kch else tout.hidden_states)[1:])) / (len(out.hidden_states) - 1) / acc
                     loss = loss + cfg["kd"]["hidden"] * hl
             if not (omix_on and a_o == 0.0): loss.backward()  # output_mix, t = 0: no gradient; opt.step updates nothing (grad None)
             lossv += loss.detach()
@@ -360,6 +417,7 @@ def main():
         if beta is not None and beta > 0: n_pos += 1
         if const and ((step + 1) % cfg["eval_every"] == 0 or step + 1 == T):  # evaluation time excluded from the training time
             torch.cuda.synchronize(); seg = time.time() - t_seg; t_cum += seg
+            print(f"[{rid}] TRAINPEAK {torch.cuda.max_memory_allocated() / 2**30:.2f}", flush=True)  # peak of the training steps only, before validation
             rec = dict(step=step + 1, flops=total, train_time_s=t_cum, interval_time_s=seg, interval_steps=step + 1 - last,
                        interval_steps_beta_pos=n_pos - sum(r_["interval_steps_beta_pos"] for r_ in intervals), beta=beta)
             if gradual is not None: rec["density"] = round(gradual.density(), 5)

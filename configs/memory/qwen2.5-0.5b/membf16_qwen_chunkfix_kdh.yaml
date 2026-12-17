@@ -1,0 +1,28 @@
+atom: MEMBF16
+id: membf16_qwen_chunkfix_kdh
+method: oneshot
+technique: flap
+ratio: 0.7
+seed: 0
+qt: 0.2
+steps: 12
+seq_len: 2048
+micro_bs: 4
+accum: 2
+lr: 5.0e-05
+warmup: 0.05
+wd: 0.0
+theta_frozen: true
+train_data: wiki
+results: runs_membf16.csv
+zeroshot: false
+sched: constant
+ema: 0.97
+eval_every: 12
+warmup_ref: 300
+kd:
+  alpha: 1.0
+  tau: 1.0
+  hidden: 1.0
+orig_bf16: true
+kd_chunk: 1024

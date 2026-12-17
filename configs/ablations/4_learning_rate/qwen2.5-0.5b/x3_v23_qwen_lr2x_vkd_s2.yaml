@@ -1,0 +1,27 @@
+atom: X3
+id: x3_v23_qwen_lr2x_vkd_s2
+method: vcon
+technique: flap
+ratio: 0.7
+seed: 2
+qt: 0.2
+steps: 1200
+seq_len: 2048
+micro_bs: 4
+accum: 2
+lr: 0.0001
+warmup: 0.05
+wd: 0.0
+theta_frozen: true
+train_data: wiki
+results: runs_3x.csv
+zeroshot: false
+sched: constant
+ema: 0.97
+eval_every: 50
+warmup_ref: 300
+q_steps: 180
+kd:
+  alpha: 1.0
+  tau: 1.0
+abl: lr2x
